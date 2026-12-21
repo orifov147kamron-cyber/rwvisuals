@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install minecraft-launcher-lib==7.1 pyinstaller
+      - run: pyinstaller --onefile --noconsole --name RWVisuals launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RWVisuals
+          path: dist/RWVisuals.exe
